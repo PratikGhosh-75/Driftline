@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DRIFTLINE — Main Editorial App, Interactive Spreads & Collector Export
+   DRIFTLINE — Main Editorial App, Visualizers, Interactive Text & Export
    ========================================================================== */
 
 (function () {
@@ -100,7 +100,7 @@
       saveState();
       syncFx();
       AUDIO.play('click');
-      showToast(state.fx ? 'Kinetic mouse particles ON' : 'Reduced background motion');
+      showToast(state.fx ? 'Kinetic background particles ON' : 'Reduced background motion');
     });
 
     const typeBtn = document.getElementById('fontScaleToggle');
@@ -209,10 +209,12 @@
     }
   }
 
-  /* ---------- HERO BUBBLE INSPECTOR & CLIPPINGS ---------- */
+  /* ---------- BUBBLES, INTERACTIVE TEXT POP-UPS & CLIPPINGS ---------- */
   function updateBubbleInspector(topic) {
     state.selectedTopicId = topic.id;
+    KINETIC.setActiveTopic(topic.id);
     saveState();
+
     document.getElementById('insTitle').textContent = topic.label;
     document.getElementById('insSummary').textContent = topic.summary;
     document.getElementById('insPred').textContent = topic.prediction;
@@ -250,13 +252,7 @@
         '<p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">Click <strong>+ Clip Topic</strong> or <strong>+ Clip Quote</strong> on any spread to collect ideas here.</p>';
     } else {
       list.innerHTML = state.clips
-        .map(
-          (c) => `
-          <div class="clip-item">
-            <div>${c.text}</div>
-          </div>
-        `
-        )
+        .map((c) => `<div class="clip-item"><div>${c.text}</div></div>`)
         .join('');
     }
 
@@ -267,7 +263,7 @@
     });
   }
 
-  function initBubblesAndMarginNotes() {
+  function initBubblesAndTextInteractions() {
     const initialTopic =
       DATA.topicBubbles.find((t) => t.id === state.selectedTopicId) || DATA.topicBubbles[0];
     updateBubbleInspector(initialTopic);
@@ -289,6 +285,7 @@
       });
     });
 
+    // Inline Concept Bubbles -> Expandable Margin Notes
     document.querySelectorAll('.inline-bubble').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.margin;
@@ -298,13 +295,37 @@
 
         const opening = !pop.classList.contains('is-open');
         pop.classList.toggle('is-open', opening);
+        btn.classList.toggle('is-active', opening);
         if (opening) {
-          pop.innerHTML = `<strong style="display:block; margin-bottom:4px; font-size:0.9rem;">${note.title}</strong><span style="font-size:0.85rem; color:var(--ink-secondary);">${note.body}</span>`;
+          pop.innerHTML = `
+            <div class="margin-head">
+              <strong style="font-size:0.9rem;">${note.title}</strong>
+              <span class="margin-stat">${note.stat}</span>
+            </div>
+            <span style="font-size:0.85rem; color:var(--ink-secondary);">${note.body}</span>
+          `;
           AUDIO.play('bubble');
         } else {
           AUDIO.play('click');
         }
       });
+    });
+
+    // Tap/click support for hover-exposed .morph-word popups
+    document.querySelectorAll('.morph-word').forEach((word) => {
+      word.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = word.classList.contains('is-open');
+        document.querySelectorAll('.morph-word.is-open').forEach((w) => w.classList.remove('is-open'));
+        if (!isOpen) {
+          word.classList.add('is-open');
+          AUDIO.play('bubble');
+        }
+      });
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.morph-word.is-open').forEach((w) => w.classList.remove('is-open'));
     });
 
     const drawer = document.getElementById('clipsDrawer');
@@ -319,7 +340,7 @@
     renderClips();
   }
 
-  /* ---------- DISPATCH 01: CALM TECH SLIDER ---------- */
+  /* ---------- DISPATCH 01: CALM TECH + ANIMATED WAVEFORM VISUALIZER ---------- */
   function initCalmDispatch() {
     const slider = document.getElementById('calmYearSlider');
     const yearReadout = document.getElementById('calmYearReadout');
@@ -328,6 +349,7 @@
     const deskScore = document.getElementById('deskSimScore');
     const storm = document.getElementById('badgeStorm');
     const note = document.getElementById('deskSimNote');
+    const wavePath = document.getElementById('calmWavePath');
 
     function render() {
       const yr = Number(state.calmYear);
@@ -374,6 +396,25 @@
       }
     }
 
+    function animateWave(ts) {
+      if (wavePath) {
+        const calmRatio = (Number(state.calmYear) - 2026) / 8; // 0 (chaotic) -> 1 (calm)
+        const amp = 24 - calmRatio * 17;
+        const speed = 0.008 - calmRatio * 0.0055;
+        const harmonic = (1 - calmRatio) * 11;
+        const pts = [];
+        for (let x = 0; x <= 360; x += 12) {
+          const y =
+            36 +
+            Math.sin(x * 0.045 + ts * speed) * amp +
+            Math.sin(x * 0.14 - ts * speed * 1.9) * harmonic;
+          pts.push(`${x},${Math.max(6, Math.min(66, y)).toFixed(1)}`);
+        }
+        wavePath.setAttribute('d', `M ${pts.join(' L ')}`);
+      }
+      requestAnimationFrame(animateWave);
+    }
+
     slider.addEventListener('input', (e) => {
       state.calmYear = Number(e.target.value);
       saveState();
@@ -382,6 +423,7 @@
     });
 
     render();
+    requestAnimationFrame(animateWave);
   }
 
   /* ---------- DISPATCH 02: TACTILE MATERIAL PLAYGROUND ---------- */
@@ -435,9 +477,10 @@
     render();
   }
 
-  /* ---------- DISPATCH 03: COZY SOCIAL MORPHING ROOM ---------- */
+  /* ---------- DISPATCH 03: INTERACTIVE SOCIAL ORBIT NETWORK GRAPH ---------- */
   function initCozyDispatch() {
-    const roomCard = document.getElementById('socialRoomCard');
+    const svg = document.getElementById('orbitGraphSvg');
+    const readout = document.getElementById('orbitNodeReadout');
 
     function render() {
       const isCozy = state.roomMode === 'cozy';
@@ -445,24 +488,92 @@
         b.classList.toggle('is-active', b.dataset.room === state.roomMode);
       });
 
+      if (!svg || !readout) return;
+
       if (isCozy) {
-        roomCard.innerHTML = `
-          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.72rem; color:var(--c-lime);">
-            <span>COZY CIRCLE • 12 FRIENDS</span>
-            <span>NO ADS • NO METRICS</span>
-          </div>
-          <div class="room-post"><strong>Rhea:</strong> Put together a 6-song rainy-evening playlist for the group archive.</div>
-          <div class="room-post"><strong>Kabir:</strong> Scanned 3 film photos from campus rooftop. See you Sunday!</div>
-        `;
+        const host = { x: 180, y: 98, ...DATA.cozyNodes[0] };
+        const ring = DATA.cozyNodes.slice(1).map((n, i, arr) => {
+          const ang = (i / arr.length) * Math.PI * 2 - Math.PI / 2;
+          return { x: 180 + Math.cos(ang) * 74, y: 98 + Math.sin(ang) * 66, ...n };
+        });
+
+        const edges = ring
+          .map(
+            (n, idx) => {
+              const next = ring[(idx + 1) % ring.length];
+              return `
+                <line class="orbit-edge" x1="${host.x}" y1="${host.y}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}" />
+                <line class="orbit-edge" x1="${n.x.toFixed(1)}" y1="${n.y.toFixed(1)}" x2="${next.x.toFixed(1)}" y2="${next.y.toFixed(1)}" />
+              `;
+            }
+          )
+          .join('');
+
+        const allNodes = [host, ...ring];
+        const nodesMarkup = allNodes
+          .map(
+            (n, i) => `
+            <g class="orbit-node" data-orbit-idx="${i}">
+              <circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${i === 0 ? 15 : 11}" fill="${i === 0 ? 'var(--c-lime)' : 'var(--c-cyan)'}" />
+              <text class="orbit-node-label" x="${n.x.toFixed(1)}" y="${(n.y + (i === 0 ? 27 : 22)).toFixed(1)}" text-anchor="middle">${n.name}</text>
+            </g>
+          `
+          )
+          .join('');
+
+        svg.innerHTML = `<circle cx="180" cy="98" r="70" fill="none" stroke="var(--c-lime)" stroke-opacity="0.22" stroke-dasharray="3 4" />${edges}${nodesMarkup}`;
+        readout.innerHTML = '<strong>2034 Cozy Orbit:</strong> 8 trusted friends connected in a quiet ring. Click any node to inspect.';
+
+        svg.querySelectorAll('.orbit-node').forEach((g) => {
+          const item = allNodes[Number(g.dataset.orbitIdx)];
+          const show = () => {
+            readout.innerHTML = `<strong>${item.name}:</strong> ${item.role}`;
+          };
+          g.addEventListener('mouseenter', show);
+          g.addEventListener('click', () => { show(); AUDIO.play('bubble'); });
+        });
       } else {
-        roomCard.innerHTML = `
-          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.72rem; color:var(--c-coral);">
-            <span>VIRAL ARENA • PUBLIC STREAM</span>
-            <span>ALGORITHM ACTIVE</span>
-          </div>
-          <div class="room-post"><strong>Hot Take #904:</strong> 18,200 replies arguing over something forgotten by Tuesday.</div>
-          <div class="room-post"><strong>Sponsored Ad:</strong> Boost your post visibility for 24 hours!</div>
-        `;
+        const hub = { x: 180, y: 98, name: 'Algorithm Core', role: 'Optimizes for outrage & time-on-screen' };
+        const outer = DATA.viralNodes.map((n, i) => {
+          const coords = [
+            { x: 54, y: 38 },
+            { x: 302, y: 42 },
+            { x: 48, y: 152 },
+            { x: 310, y: 150 },
+            { x: 180, y: 26 }
+          ][i];
+          return { ...coords, ...n };
+        });
+
+        const edges = outer
+          .map(
+            (n) => `<line class="orbit-edge is-viral" x1="${hub.x}" y1="${hub.y}" x2="${n.x}" y2="${n.y}" />`
+          )
+          .join('');
+
+        const allNodes = [hub, ...outer];
+        const nodesMarkup = allNodes
+          .map(
+            (n, i) => `
+            <g class="orbit-node" data-orbit-idx="${i}">
+              <circle cx="${n.x}" cy="${n.y}" r="${i === 0 ? 18 : 10}" fill="${i === 0 ? 'var(--c-coral)' : 'var(--c-amber)'}" />
+              <text class="orbit-node-label" x="${n.x}" y="${n.y + (i === 0 ? 30 : 21)}" text-anchor="middle">${n.name}</text>
+            </g>
+          `
+          )
+          .join('');
+
+        svg.innerHTML = `${edges}${nodesMarkup}`;
+        readout.innerHTML = '<strong>2026 Viral Arena:</strong> Everyone competes for a noisy central algorithm hub. Click any node.';
+
+        svg.querySelectorAll('.orbit-node').forEach((g) => {
+          const item = allNodes[Number(g.dataset.orbitIdx)];
+          const show = () => {
+            readout.innerHTML = `<strong>${item.name}:</strong> ${item.role}`;
+          };
+          g.addEventListener('mouseenter', show);
+          g.addEventListener('click', () => { show(); AUDIO.play('dial'); });
+        });
       }
     }
 
@@ -478,7 +589,7 @@
     render();
   }
 
-  /* ---------- DISPATCH 04: MOUSE-TRACKING SIGNAL LENS ---------- */
+  /* ---------- DISPATCH 04: MOUSE-TRACKING SIGNAL SCANNER ---------- */
   function initSignalScanner() {
     const scanner = document.getElementById('lensScanner');
     const rawLayer = document.getElementById('scannerRaw');
@@ -519,12 +630,12 @@
             <div class="poll-card">
               <p class="poll-q">${poll.question}</p>
               <div class="poll-opts">
-                <button type="button" class="poll-btn ${picked === 'A' ? 'is-picked' : ''}" data-poll="${poll.id}" data-opt="A" data-hover>
+                <button type="button" class="poll-btn ${picked === 'A' ? 'is-picked' : ''}" data-poll="${poll.id}" data-opt="A">
                   <div class="poll-fill" style="width:${showBars ? poll.optionA.pct : 0}%"></div>
                   <span>${poll.optionA.label}</span>
                   <span>${showBars ? poll.optionA.pct + '%' : ''}</span>
                 </button>
-                <button type="button" class="poll-btn ${picked === 'B' ? 'is-picked' : ''}" data-poll="${poll.id}" data-opt="B" data-hover>
+                <button type="button" class="poll-btn ${picked === 'B' ? 'is-picked' : ''}" data-poll="${poll.id}" data-opt="B">
                   <div class="poll-fill" style="width:${showBars ? poll.optionB.pct : 0}%"></div>
                   <span>${poll.optionB.label}</span>
                   <span>${showBars ? poll.optionB.pct + '%' : ''}</span>
@@ -613,7 +724,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initHeaderAndTicker();
     initScrollAndReveals();
-    initBubblesAndMarginNotes();
+    initBubblesAndTextInteractions();
     initCalmDispatch();
     initTactileDispatch();
     initCozyDispatch();

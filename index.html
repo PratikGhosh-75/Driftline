@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-font-scale="standard">
-  <!-- Kinetic Visual Background & Mouse Layers -->
+  <!-- Ambient Background Layers (Clean Native Cursor Preserved) -->
   <div class="ambient-orbs" aria-hidden="true">
     <div class="orb orb-a"></div>
     <div class="orb orb-b"></div>
@@ -25,8 +25,6 @@
   </div>
   <canvas class="kinetic-canvas" id="kineticCanvas" aria-hidden="true"></canvas>
   <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
   <!-- Reading Progress Bar -->
   <div class="scroll-progress-track" aria-hidden="true">
@@ -36,7 +34,7 @@
   <!-- Sticky Masthead -->
   <header class="zine-header">
     <div class="header-inner">
-      <a href="#top" class="brand-link" data-hover>
+      <a href="#top" class="brand-link">
         <span class="brand-mark" aria-hidden="true">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <path d="M3 15c3-5 6-5 9 0s6 5 9 0" />
@@ -48,26 +46,26 @@
       </a>
 
       <nav class="zine-nav" aria-label="Zine dispatches">
-        <a href="#dispatch-1" class="nav-pill" data-nav="dispatch-1" data-hover>01 Calm Tech</a>
-        <a href="#dispatch-2" class="nav-pill" data-nav="dispatch-2" data-hover>02 Tactile</a>
-        <a href="#dispatch-3" class="nav-pill" data-nav="dispatch-3" data-hover>03 Cozy Net</a>
-        <a href="#dispatch-4" class="nav-pill" data-nav="dispatch-4" data-hover>04 Human Taste</a>
-        <a href="#spec-poll" class="nav-pill" data-nav="spec-poll" data-hover>05 Spec Sheet</a>
+        <a href="#dispatch-1" class="nav-pill" data-nav="dispatch-1">01 Calm Tech</a>
+        <a href="#dispatch-2" class="nav-pill" data-nav="dispatch-2">02 Tactile</a>
+        <a href="#dispatch-3" class="nav-pill" data-nav="dispatch-3">03 Cozy Net</a>
+        <a href="#dispatch-4" class="nav-pill" data-nav="dispatch-4">04 Human Taste</a>
+        <a href="#spec-poll" class="nav-pill" data-nav="spec-poll">05 Spec Sheet</a>
       </nav>
 
       <div class="header-controls">
-        <button type="button" class="hud-btn" id="fxToggle" aria-pressed="true" data-hover title="Toggle mouse particle trails">
+        <button type="button" class="hud-btn" id="fxToggle" aria-pressed="true" title="Toggle kinetic background particles">
           FX: ON
         </button>
-        <button type="button" class="hud-btn" id="fontScaleToggle" aria-pressed="false" data-hover title="Toggle cozy reading scale">
+        <button type="button" class="hud-btn" id="fontScaleToggle" aria-pressed="false" title="Toggle cozy reading scale">
           TYPE: STD
         </button>
-        <button type="button" class="hud-btn" id="sfxToggle" aria-pressed="false" data-hover title="Toggle tactile sounds">
+        <button type="button" class="hud-btn" id="sfxToggle" aria-pressed="false" title="Toggle tactile Web Audio sounds">
           SFX: OFF
         </button>
         <div class="theme-switcher" role="group" aria-label="Zine edition mode">
-          <button type="button" class="theme-opt is-selected" data-set-theme="dark" data-hover>Midnight</button>
-          <button type="button" class="theme-opt" data-set-theme="light" data-hover>Daylight</button>
+          <button type="button" class="theme-opt is-selected" data-set-theme="dark">Midnight</button>
+          <button type="button" class="theme-opt" data-set-theme="light">Daylight</button>
         </div>
       </div>
     </div>
@@ -79,7 +77,7 @@
   </div>
 
   <main class="page-shell" id="top">
-    <!-- ==================== HERO COVER + FLOATING TOPIC BUBBLES ==================== -->
+    <!-- ==================== HERO COVER + INTERACTIVE BUBBLE CONSTELLATION ==================== -->
     <section class="hero-cover" data-section="top">
       <div>
         <div class="issue-eyebrow">
@@ -99,15 +97,15 @@
 
         <p class="hero-lead">
           An interactive speculative zine imagining what comes after the hyper-loud internet—where
-          screens glow gently, buttons click like real hardware, and personal websites have soul again.
+          screens glow gently, interfaces click like real hardware, and ideas pop off the page.
         </p>
 
         <div class="hero-actions">
-          <a href="#dispatch-1" class="btn-primary magnetic-btn" data-hover>
+          <a href="#dispatch-1" class="btn-primary magnetic-btn">
             <span>Read Issue 01</span>
             <span aria-hidden="true">↓</span>
           </a>
-          <button type="button" class="btn-secondary magnetic-btn" id="heroThemeBtn" data-hover>
+          <button type="button" class="btn-secondary magnetic-btn" id="heroThemeBtn">
             <span
               class="mode-copy"
               data-dark-text="Switch to Daylight Print ☀"
@@ -119,23 +117,29 @@
         </div>
 
         <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-muted);">
-          TIP: Sweep your mouse across the floating bubbles → click any topic to inspect &amp; clip it!
+          TIP: Hover dotted words in articles to expose pop-up notes, or click the floating bubbles →
         </div>
       </div>
 
-      <!-- Interactive Floating Physics Bubbles Stage -->
+      <!-- Interactive Floating Topic Bubbles Constellation with Live Neural Links -->
       <aside class="bubble-stage-wrap tilt-card" aria-label="Interactive floating topic bubbles">
         <div class="card-glare"></div>
         <div class="bubble-stage-head">
           <span style="font-family:var(--font-mono); font-size:0.73rem; font-weight:700; color:var(--c-cyan);">
-            TOPIC CONSTELLATION • INTERACTIVE BUBBLES
+            TOPIC CONSTELLATION • CONNECTED BUBBLES
           </span>
-          <button type="button" class="clip-mini-btn" id="scatterBubblesBtn" data-hover>
+          <button type="button" class="clip-mini-btn" id="scatterBubblesBtn">
             Scatter ✦
           </button>
         </div>
 
-        <div class="bubble-arena" id="bubbleArena"></div>
+        <div class="bubble-arena" id="bubbleArena">
+          <svg class="bubble-links-svg" id="bubbleLinksSvg" aria-hidden="true">
+            <circle class="constellation-orbit" cx="50%" cy="50%" r="72"></circle>
+            <circle class="constellation-orbit" cx="50%" cy="50%" r="126"></circle>
+            <g id="bubbleLinkLines"></g>
+          </svg>
+        </div>
 
         <div class="bubble-inspector" id="bubbleInspector">
           <div class="bubble-ins-top">
@@ -143,8 +147,8 @@
               Calm Tech
             </strong>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="clip-mini-btn" id="clipBubbleBtn" data-hover>+ Clip Topic</button>
-              <a href="#dispatch-1" class="clip-mini-btn" id="jumpBubbleLink" style="text-decoration:none;" data-hover>
+              <button type="button" class="clip-mini-btn" id="clipBubbleBtn">+ Clip Topic</button>
+              <a href="#dispatch-1" class="clip-mini-btn" id="jumpBubbleLink" style="text-decoration:none;">
                 Open Spread →
               </a>
             </div>
@@ -157,7 +161,7 @@
 
     <!-- ==================== ISSUE 01 DISPATCHES ==================== -->
     <div class="zine-stack">
-      <!-- DISPATCH 01: CALM TECH -->
+      <!-- DISPATCH 01: CALM TECH + ATTENTION WAVEFORM VISUALIZER -->
       <article class="dispatch-card tilt-card" id="dispatch-1" data-section="dispatch-1">
         <div class="card-glare"></div>
         <div class="dispatch-meta">
@@ -165,33 +169,38 @@
             <span class="num-pill">DISPATCH 01</span>
             <span class="cat-pill">AMBIENT COMPUTING</span>
           </div>
-          <button type="button" class="clip-mini-btn" data-clip-id="d1" data-clip-text="Calm Tech: Good tools whisper from the edge instead of shouting from the center." data-hover>
+          <button type="button" class="clip-mini-btn" data-clip-id="d1" data-clip-text="Calm Tech: Good tools whisper from the edge instead of shouting from the center.">
             + Clip Quote
           </button>
         </div>
 
         <div class="dispatch-grid">
           <div>
-            <h2 class="dispatch-title">When Screens Learn to Whisper</h2>
+            <h2 class="dispatch-title">
+              When Screens Learn to <span class="ink-sweep">Whisper</span>
+            </h2>
             <p class="editorial-copy drop-cap">
-              Right now, almost every app on our desks fights like a street market vendor—red badges,
-              bouncing icons, popups begging for attention. In a softer future, technology steps back
-              into the background and respects
-              <button type="button" class="inline-bubble" data-margin="healthy-friction" data-hover>
+              Right now, almost every app fights like a loud street vendor—flooding us with
+              <span class="morph-word" tabindex="0">
+                42 red badges
+                <span class="word-popup">Avg. 2026 smartphone checks: 147 interruptions/day</span>
+              </span>
+              and popups begging for attention. In a softer future, technology respects
+              <button type="button" class="inline-bubble" data-margin="healthy-friction">
                 ● Healthy Friction
               </button>
-              before interrupting a human thought.
+              and steps quietly into the periphery until we actually need it.
             </p>
             <blockquote class="pull-quote">
               “The smartest interface of 2034 won’t keep you glued for 4 hours—it will finish the job
-              in 20 seconds and turn off quietly.”
+              in 20 seconds and dim quietly.”
             </blockquote>
             <div class="margin-popover" id="margin-healthy-friction"></div>
           </div>
 
           <div class="widget-shell">
             <div class="widget-head">
-              <span class="widget-label">SPECULATION DIAL: 2026 ↔ 2034</span>
+              <span class="widget-label">ATTENTION WAVEFORM: 2026 ↔ 2034</span>
               <span id="calmYearReadout" style="font-family:var(--font-mono); font-size:0.76rem; font-weight:700;">
                 2026 (Hyper-Alert)
               </span>
@@ -204,6 +213,11 @@
                   STRESS: HIGH
                 </span>
               </div>
+
+              <svg class="calm-wave-svg" id="calmWaveSvg" viewBox="0 0 360 72" preserveAspectRatio="none" aria-hidden="true">
+                <path class="calm-wave-path" id="calmWavePath" d="M 0,36 L 360,36"></path>
+              </svg>
+
               <div class="badge-storm" id="badgeStorm"></div>
               <p id="deskSimNote" style="margin:0; font-size:0.83rem; color:var(--ink-secondary);">
                 Every app competes equally—your brain cannot tell a friend’s message from an ad promo.
@@ -211,9 +225,9 @@
             </div>
 
             <label for="calmYearSlider" style="display:block; font-family:var(--font-mono); font-size:0.73rem; color:var(--ink-muted); margin-bottom:6px;">
-              Slide forward in time to calm the interface →
+              Drag forward in time to watch the waveform settle →
             </label>
-            <input type="range" id="calmYearSlider" class="zine-range" min="2026" max="2034" value="2026" data-hover />
+            <input type="range" id="calmYearSlider" class="zine-range" min="2026" max="2034" value="2026" />
           </div>
         </div>
       </article>
@@ -226,22 +240,28 @@
             <span class="num-pill">DISPATCH 02</span>
             <span class="cat-pill">PHYSICAL + DIGITAL</span>
           </div>
-          <button type="button" class="clip-mini-btn" data-clip-id="d2" data-clip-text="Tactile Revival: After a decade of flat glass, Gen Z misses weight, click, and texture." data-hover>
+          <button type="button" class="clip-mini-btn" data-clip-id="d2" data-clip-text="Tactile Revival: After a decade of flat glass, Gen Z misses weight, click, and texture.">
             + Clip Quote
           </button>
         </div>
 
         <div class="dispatch-grid">
           <div>
-            <h2 class="dispatch-title">Why We Miss Clicking Real Knobs</h2>
+            <h2 class="dispatch-title">
+              Why We Miss Clicking <span class="ink-sweep">Real Knobs</span>
+            </h2>
             <p class="editorial-copy drop-cap">
-              Spend ten hours sliding fingers across frictionless glass and everything starts feeling
-              strangely weightless. That is why vintage digicams, mechanical keyboards, vinyl records,
-              and physical zines are booming right now—because
-              <button type="button" class="inline-bubble" data-margin="hardware-soul" data-hover>
+              Spend ten hours sliding fingers across
+              <span class="morph-word" tabindex="0">
+                frictionless glass
+                <span class="word-popup">0.0mm key travel — zero physical feedback for muscle memory</span>
+              </span>
+              and everything starts feeling weightless. That is why digicams, mechanical switches,
+              and physical zines are booming again—because
+              <button type="button" class="inline-bubble" data-margin="hardware-soul">
                 ● Objects With Memory
               </button>
-              give our senses something real to hold onto.
+              give our senses something grounded to remember.
             </p>
             <blockquote class="pull-quote">
               “Future UI won’t just look futuristic—it will borrow the satisfying snap of analog dials
@@ -253,13 +273,13 @@
           <div class="widget-shell">
             <div class="widget-head">
               <span class="widget-label">TACTILE MATERIAL PLAYGROUND</span>
-              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">Click &amp; hover tiles</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">Click &amp; spin tiles</span>
             </div>
 
             <div class="tactile-grid">
-              <div class="material-tile" data-hover>
+              <div class="material-tile">
                 <small style="font-family:var(--font-mono); color:var(--c-cyan);">01 ROTARY DIAL</small>
-                <button type="button" class="rotary-dial" id="rotaryDialBtn" aria-label="Spin tactile rotary dial" data-hover>
+                <button type="button" class="rotary-dial" id="rotaryDialBtn" aria-label="Spin tactile rotary dial">
                   <span class="dial-notch"></span>
                 </button>
                 <span id="dialAngleLabel" style="font-family:var(--font-mono); font-size:0.74rem; text-align:center;">
@@ -267,28 +287,28 @@
                 </span>
               </div>
 
-              <div class="material-tile" id="einkTile" data-hover>
+              <div class="material-tile" id="einkTile">
                 <small style="font-family:var(--font-mono); color:var(--c-violet);">02 E-INK CARD</small>
                 <strong id="einkCardText" style="font-size:0.92rem; line-height:1.35;">
                   Zero-glare paper calm. Tap to invert ink.
                 </strong>
-                <button type="button" class="clip-mini-btn" id="flipEinkBtn" data-hover>Flip Ink ↻</button>
+                <button type="button" class="clip-mini-btn" id="flipEinkBtn">Flip Ink ↻</button>
               </div>
 
-              <div class="material-tile" id="springBtnTile" data-hover>
+              <div class="material-tile" id="springBtnTile">
                 <small style="font-family:var(--font-mono); color:var(--c-coral);">03 MECH SWITCH</small>
                 <strong id="switchCountLabel" style="font-size:1.35rem; font-family:var(--font-display);">
                   0 clicks
                 </strong>
-                <button type="button" class="btn-primary" id="mechKeyBtn" style="padding:8px 12px; font-size:0.82rem;" data-hover>
+                <button type="button" class="btn-primary" id="mechKeyBtn" style="padding:8px 12px; font-size:0.82rem;">
                   Press Switch
                 </button>
               </div>
 
-              <div class="material-tile" data-hover>
+              <div class="material-tile">
                 <small style="font-family:var(--font-mono); color:var(--c-lime);">04 GLASS PRISM</small>
                 <p style="margin:0; font-size:0.82rem; color:var(--ink-secondary);">
-                  Sweep your cursor across this spread to watch light bend across translucent layers.
+                  Sweep your cursor across any spread to see subtle angled light follow your pointer.
                 </p>
               </div>
             </div>
@@ -296,7 +316,7 @@
         </div>
       </article>
 
-      <!-- DISPATCH 03: COZY CORNERS -->
+      <!-- DISPATCH 03: COZY CORNERS + INTERACTIVE SOCIAL ORBIT NETWORK -->
       <article class="dispatch-card tilt-card" id="dispatch-3" data-section="dispatch-3">
         <div class="card-glare"></div>
         <div class="dispatch-meta">
@@ -304,21 +324,27 @@
             <span class="num-pill">DISPATCH 03</span>
             <span class="cat-pill">SOCIAL EVOLUTION</span>
           </div>
-          <button type="button" class="clip-mini-btn" data-clip-id="d3" data-clip-text="Cozy Corners: The next internet feels more like a Sunday living room than a stadium." data-hover>
+          <button type="button" class="clip-mini-btn" data-clip-id="d3" data-clip-text="Cozy Corners: The next internet feels more like a Sunday living room than a stadium.">
             + Clip Quote
           </button>
         </div>
 
         <div class="dispatch-grid">
           <div>
-            <h2 class="dispatch-title">Leaving the Stadium for Cozy Corners</h2>
+            <h2 class="dispatch-title">
+              Leaving the Stadium for <span class="ink-sweep">Cozy Corners</span>
+            </h2>
             <p class="editorial-copy drop-cap">
-              Performing every thought in front of millions of strangers exhausted an entire generation.
-              Quietly, people are retreating from giant algorithmic megaphones toward
-              <button type="button" class="inline-bubble" data-margin="twenty-person-net" data-hover>
-                ● The 20-Person Internet
+              Performing every thought in front of
+              <span class="morph-word" tabindex="0">
+                millions of strangers
+                <span class="word-popup">High reach ≠ real warmth; lurker anxiety skyrocketed</span>
+              </span>
+              exhausted an entire generation. Quietly, people are leaving loud algorithmic stadiums for
+              <button type="button" class="inline-bubble" data-margin="twenty-person-net">
+                ● The 12-Friend Circle
               </button>
-              —tiny group archives, shared playlists, and weird little websites built just for friends.
+              —small group archives, shared playlists, and weird little websites built for friends.
             </p>
             <blockquote class="pull-quote">
               “Small rooms make people braver, funnier, and far kinder than infinite follower counts ever did.”
@@ -328,14 +354,19 @@
 
           <div class="widget-shell">
             <div class="widget-head">
-              <span class="widget-label">ROOM ATMOSPHERE SWITCH</span>
+              <span class="widget-label">SOCIAL ORBIT VISUALIZER</span>
               <div class="segmented-pill" role="group" aria-label="Social room atmosphere">
-                <button type="button" class="seg-btn is-active" data-room="viral" data-hover>2026 Viral Arena</button>
-                <button type="button" class="seg-btn" data-room="cozy" data-hover>2034 Cozy Circle</button>
+                <button type="button" class="seg-btn is-active" data-room="viral">2026 Viral Arena</button>
+                <button type="button" class="seg-btn" data-room="cozy">2034 Cozy Orbit</button>
               </div>
             </div>
 
-            <div class="social-room-card" id="socialRoomCard"></div>
+            <div class="orbit-viz-box">
+              <svg class="orbit-graph-svg" id="orbitGraphSvg" viewBox="0 0 360 196" aria-label="Interactive social network visualization"></svg>
+              <div class="orbit-node-readout" id="orbitNodeReadout">
+                Hover or click any node in the graph to inspect the connection.
+              </div>
+            </div>
           </div>
         </div>
       </article>
@@ -348,22 +379,28 @@
             <span class="num-pill">DISPATCH 04</span>
             <span class="cat-pill">CRAFT &amp; TASTE</span>
           </div>
-          <button type="button" class="clip-mini-btn" data-clip-id="d4" data-clip-text="Human Taste: When output becomes cheap, intentional curation becomes priceless." data-hover>
+          <button type="button" class="clip-mini-btn" data-clip-id="d4" data-clip-text="Human Taste: When output becomes cheap, intentional curation becomes priceless.">
             + Clip Quote
           </button>
         </div>
 
         <div class="dispatch-grid">
           <div>
-            <h2 class="dispatch-title">Taste Is the Last Rare Skill</h2>
+            <h2 class="dispatch-title">
+              Taste Is the Last <span class="ink-sweep">Rare Skill</span>
+            </h2>
             <p class="editorial-copy drop-cap">
-              When software can generate ten thousand generic layouts or blog posts in five seconds,
-              the bottleneck stops being production—it becomes
-              <button type="button" class="inline-bubble" data-margin="taste-curation" data-hover>
+              When software can generate
+              <span class="morph-word" tabindex="0">
+                ten thousand generic layouts
+                <span class="word-popup">Volume scales toward ∞; original judgment stays human</span>
+              </span>
+              in five seconds, the bottleneck stops being production—it becomes
+              <button type="button" class="inline-bubble" data-margin="taste-curation">
                 ● Curation Is Creation
               </button>
-              Knowing what to leave out, how a color feels at midnight, and why a sentence lands is what
-              turns an ordinary project into something unforgettable.
+              Knowing what to leave out, how a color feels at midnight, and why a sentence lands turns
+              a simple project into something memorable.
             </p>
             <blockquote class="pull-quote">
               “Anyone can flood the room with noise. Only taste knows how to leave space for curiosity.”
@@ -373,18 +410,18 @@
 
           <div class="widget-shell">
             <div class="widget-head">
-              <span class="widget-label">INTERACTIVE CURSOR SIGNAL LENS</span>
+              <span class="widget-label">INTERACTIVE SIGNAL SCANNER</span>
               <span style="font-family:var(--font-mono); font-size:0.71rem; color:var(--c-cyan);">
-                Move mouse over card ⌖
+                Sweep cursor across alerts ⌖
               </span>
             </div>
 
-            <div class="lens-scanner" id="lensScanner" data-hover>
+            <div class="lens-scanner" id="lensScanner">
               <div class="scanner-layer" id="scannerRaw"></div>
               <div class="scanner-overlay" id="scannerClean"></div>
             </div>
             <p style="margin:10px 0 0; font-size:0.8rem; color:var(--ink-muted);">
-              Your mouse acts as a living filter—sweeping noisy 2026 alerts into calm human essence.
+              Your native cursor sweeps a circular X-Ray window across noisy 2026 alerts to reveal calm signal.
             </p>
           </div>
         </div>
@@ -413,10 +450,10 @@
 
         <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
-            <button type="button" class="btn-primary magnetic-btn" id="downloadCollectorBtn" data-hover>
+            <button type="button" class="btn-primary magnetic-btn" id="downloadCollectorBtn">
               Download Collector PNG ↓
             </button>
-            <button type="button" class="btn-secondary magnetic-btn" id="resetZineBtn" data-hover>
+            <button type="button" class="btn-secondary magnetic-btn" id="resetZineBtn">
               Reset Issue Votes ↻
             </button>
           </div>
@@ -428,7 +465,7 @@
     </div>
 
     <footer class="site-footer">
-      <span><strong>Driftline — Issue 01</strong> • A speculative indie zine crafted for exploration &amp; motion.</span>
+      <span><strong>Driftline — Issue 01</strong> • Crafted for exploration, interactive typography, and motion.</span>
       <span style="font-family:var(--font-mono); font-size:0.75rem;">
         PHASE 1: PURE FRONTEND • READY FOR PHASE 2 API POLLS
       </span>
@@ -436,7 +473,7 @@
   </main>
 
   <!-- Floating Zine Clippings Button & Drawer -->
-  <button type="button" class="clips-fab" id="clipsFab" data-hover>
+  <button type="button" class="clips-fab" id="clipsFab">
     <span>✦ Clippings:</span>
     <span id="clipsCount">0</span>
   </button>
@@ -444,7 +481,7 @@
   <aside class="clips-drawer" id="clipsDrawer" hidden aria-label="Saved zine clippings">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <strong style="font-family:var(--font-display);">Your Issue Clippings</strong>
-      <button type="button" class="clip-mini-btn" id="closeClipsBtn" data-hover>Close</button>
+      <button type="button" class="clip-mini-btn" id="closeClipsBtn">Close</button>
     </div>
     <div id="clipsList"></div>
   </aside>
