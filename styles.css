@@ -197,22 +197,7 @@ button { cursor: pointer; }
   to { transform: translate(42px, 34px) scale(1.1); }
 }
 
-/* Soft wide ambient light aura (zero tip circle!) */
-.mouse-glow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 35%), rgba(34, 211, 238, 0.08), transparent 65%);
-  transition: opacity 0.35s ease;
-}
-
-[data-theme="light"] .mouse-glow {
-  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 35%), rgba(37, 99, 235, 0.055), transparent 65%);
-}
-
-body.has-pointer .mouse-glow { opacity: 1; }
+/* Clean background layers — zero mouse-tip circle or halo */
 
 /* ---------- TOP PROGRESS & STICKY MASTHEAD ---------- */
 .scroll-progress-track {
@@ -668,29 +653,12 @@ body.has-pointer .mouse-glow { opacity: 1; }
   gap: 8px;
 }
 
-/* ---------- 3D TILT + GLARE CARDS ---------- */
+/* ---------- 3D TILT CARDS ---------- */
 .tilt-card {
   position: relative;
   transform-style: preserve-3d;
   transition: transform 0.25s var(--ease-expo), box-shadow 0.3s ease;
 }
-
-.card-glare {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.12), transparent 65%);
-  transition: opacity 0.25s ease;
-  z-index: 1;
-}
-
-[data-theme="light"] .card-glare {
-  background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.4), transparent 65%);
-}
-
-.tilt-card:hover .card-glare { opacity: 1; }
 
 /* ---------- KINETIC EDITORIAL TEXT: POP WORDS, INK SWEEPS & UNFOLDS ---------- */
 .ink-sweep {

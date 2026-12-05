@@ -32,7 +32,6 @@ window.DriftKinetic = (function () {
   function initCanvasAndAura() {
     const canvas = document.getElementById('kineticCanvas');
     const ctx = canvas ? canvas.getContext('2d') : null;
-    const glow = document.getElementById('mouseGlow');
 
     const prefersReduced =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,14 +67,8 @@ window.DriftKinetic = (function () {
         mouse.x = e.clientX;
         mouse.y = e.clientY;
         mouse.active = true;
-        document.body.classList.add('has-pointer');
 
-        if (glow) {
-          glow.style.setProperty('--mx', `${e.clientX}px`);
-          glow.style.setProperty('--my', `${e.clientY}px`);
-        }
-
-        if (fxEnabled && !prefersReduced && !isScrolling && trailSparks.length < 32) {
+        if (fxEnabled && !prefersReduced && !isScrolling && trailSparks.length < 36) {
           trailSparks.push({
             x: e.clientX + (Math.random() - 0.5) * 14,
             y: e.clientY + (Math.random() - 0.5) * 14,
@@ -114,16 +107,23 @@ window.DriftKinetic = (function () {
               const dx = n.x - mouse.x;
               const dy = n.y - mouse.y;
               const dist = Math.hypot(dx, dy);
-              if (dist > 6 && dist < 155) {
-                const push = ((155 - dist) / 155) * 0.3;
+              if (dist > 6 && dist < 130) {
+                const push = ((130 - dist) / 130) * 0.25;
                 n.x += (dx / dist) * push;
                 n.y += (dy / dist) * push;
+              }
+            }
 
+            // Connect nearby ambient nodes softly to one another (never pointing spokes at cursor)
+            for (let j = i + 1; j < ambientNodes.length; j++) {
+              const m = ambientNodes[j];
+              const d = Math.hypot(n.x - m.x, n.y - m.y);
+              if (d < 105) {
                 ctx.beginPath();
                 ctx.moveTo(n.x, n.y);
-                ctx.lineTo(mouse.x, mouse.y);
+                ctx.lineTo(m.x, m.y);
                 ctx.strokeStyle = palette[n.colorIdx];
-                ctx.globalAlpha = ((155 - dist) / 155) * (currentTheme === 'dark' ? 0.24 : 0.16);
+                ctx.globalAlpha = ((105 - d) / 105) * (currentTheme === 'dark' ? 0.14 : 0.1);
                 ctx.lineWidth = 1;
                 ctx.stroke();
               }
@@ -167,7 +167,6 @@ window.DriftKinetic = (function () {
     if (prefersReduced) return;
 
     document.querySelectorAll('.tilt-card').forEach((card) => {
-      const glare = card.querySelector('.card-glare');
       const maxDeg = card.classList.contains('bubble-stage-wrap') ? 3.5 : 1.1;
 
       card.addEventListener('mousemove', (e) => {
@@ -179,10 +178,6 @@ window.DriftKinetic = (function () {
         const rx = (0.5 - py) * maxDeg * 2;
         const ry = (px - 0.5) * maxDeg * 2;
         card.style.transform = `perspective(1150px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        if (glare) {
-          glare.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
-          glare.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
-        }
       });
 
       card.addEventListener('mouseleave', () => {
