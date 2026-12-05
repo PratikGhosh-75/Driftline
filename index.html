@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driftline — Issue 01: The Soft Future</title>
+  <meta
+    name="description"
+    content="Driftline: A speculative indie zine exploring calm tech, tactile revival, cozy digital spaces, and human craft."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-font-scale="standard">
+  <!-- Kinetic Visual Background & Mouse Layers -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+  </div>
+  <canvas class="kinetic-canvas" id="kineticCanvas" aria-hidden="true"></canvas>
+  <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- Reading Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Sticky Masthead -->
+  <header class="zine-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-link" data-hover>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M3 15c3-5 6-5 9 0s6 5 9 0" />
+            <circle cx="17" cy="7" r="2.5" />
+          </svg>
+        </span>
+        <span>Driftline</span>
+        <span class="issue-tag">ISSUE 01</span>
+      </a>
+
+      <nav class="zine-nav" aria-label="Zine dispatches">
+        <a href="#dispatch-1" class="nav-pill" data-nav="dispatch-1" data-hover>01 Calm Tech</a>
+        <a href="#dispatch-2" class="nav-pill" data-nav="dispatch-2" data-hover>02 Tactile</a>
+        <a href="#dispatch-3" class="nav-pill" data-nav="dispatch-3" data-hover>03 Cozy Net</a>
+        <a href="#dispatch-4" class="nav-pill" data-nav="dispatch-4" data-hover>04 Human Taste</a>
+        <a href="#spec-poll" class="nav-pill" data-nav="spec-poll" data-hover>05 Spec Sheet</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="hud-btn" id="fxToggle" aria-pressed="true" data-hover title="Toggle mouse particle trails">
+          FX: ON
+        </button>
+        <button type="button" class="hud-btn" id="fontScaleToggle" aria-pressed="false" data-hover title="Toggle cozy reading scale">
+          TYPE: STD
+        </button>
+        <button type="button" class="hud-btn" id="sfxToggle" aria-pressed="false" data-hover title="Toggle tactile sounds">
+          SFX: OFF
+        </button>
+        <div class="theme-switcher" role="group" aria-label="Zine edition mode">
+          <button type="button" class="theme-opt is-selected" data-set-theme="dark" data-hover>Midnight</button>
+          <button type="button" class="theme-opt" data-set-theme="light" data-hover>Daylight</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Editorial Ticker -->
+  <div class="ticker-ribbon" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <main class="page-shell" id="top">
+    <!-- ==================== HERO COVER + FLOATING TOPIC BUBBLES ==================== -->
+    <section class="hero-cover" data-section="top">
+      <div>
+        <div class="issue-eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span
+            class="mode-copy"
+            data-dark-text="ISSUE 01 • 2035 MIDNIGHT DIGITAL ZINE"
+            data-light-text="ISSUE 01 • RISOGRAPH PRINT EDITION"
+          >
+            ISSUE 01 • 2035 MIDNIGHT DIGITAL ZINE
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          Notes from a <span class="hero-serif">softer</span> future.
+        </h1>
+
+        <p class="hero-lead">
+          An interactive speculative zine imagining what comes after the hyper-loud internet—where
+          screens glow gently, buttons click like real hardware, and personal websites have soul again.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#dispatch-1" class="btn-primary magnetic-btn" data-hover>
+            <span>Read Issue 01</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <button type="button" class="btn-secondary magnetic-btn" id="heroThemeBtn" data-hover>
+            <span
+              class="mode-copy"
+              data-dark-text="Switch to Daylight Print ☀"
+              data-light-text="Switch to Midnight Issue ✦"
+            >
+              Switch to Daylight Print ☀
+            </span>
+          </button>
+        </div>
+
+        <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-muted);">
+          TIP: Sweep your mouse across the floating bubbles → click any topic to inspect &amp; clip it!
+        </div>
+      </div>
+
+      <!-- Interactive Floating Physics Bubbles Stage -->
+      <aside class="bubble-stage-wrap tilt-card" aria-label="Interactive floating topic bubbles">
+        <div class="card-glare"></div>
+        <div class="bubble-stage-head">
+          <span style="font-family:var(--font-mono); font-size:0.73rem; font-weight:700; color:var(--c-cyan);">
+            TOPIC CONSTELLATION • INTERACTIVE BUBBLES
+          </span>
+          <button type="button" class="clip-mini-btn" id="scatterBubblesBtn" data-hover>
+            Scatter ✦
+          </button>
+        </div>
+
+        <div class="bubble-arena" id="bubbleArena"></div>
+
+        <div class="bubble-inspector" id="bubbleInspector">
+          <div class="bubble-ins-top">
+            <strong id="insTitle" style="font-family:var(--font-display); font-size:1.05rem;">
+              Calm Tech
+            </strong>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="clip-mini-btn" id="clipBubbleBtn" data-hover>+ Clip Topic</button>
+              <a href="#dispatch-1" class="clip-mini-btn" id="jumpBubbleLink" style="text-decoration:none;" data-hover>
+                Open Spread →
+              </a>
+            </div>
+          </div>
+          <p id="insSummary" style="margin:0; font-size:0.87rem; color:var(--ink-secondary);"></p>
+          <span id="insPred" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--c-lime);"></span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== ISSUE 01 DISPATCHES ==================== -->
+    <div class="zine-stack">
+      <!-- DISPATCH 01: CALM TECH -->
+      <article class="dispatch-card tilt-card" id="dispatch-1" data-section="dispatch-1">
+        <div class="card-glare"></div>
+        <div class="dispatch-meta">
+          <div class="dispatch-badges">
+            <span class="num-pill">DISPATCH 01</span>
+            <span class="cat-pill">AMBIENT COMPUTING</span>
+          </div>
+          <button type="button" class="clip-mini-btn" data-clip-id="d1" data-clip-text="Calm Tech: Good tools whisper from the edge instead of shouting from the center." data-hover>
+            + Clip Quote
+          </button>
+        </div>
+
+        <div class="dispatch-grid">
+          <div>
+            <h2 class="dispatch-title">When Screens Learn to Whisper</h2>
+            <p class="editorial-copy drop-cap">
+              Right now, almost every app on our desks fights like a street market vendor—red badges,
+              bouncing icons, popups begging for attention. In a softer future, technology steps back
+              into the background and respects
+              <button type="button" class="inline-bubble" data-margin="healthy-friction" data-hover>
+                ● Healthy Friction
+              </button>
+              before interrupting a human thought.
+            </p>
+            <blockquote class="pull-quote">
+              “The smartest interface of 2034 won’t keep you glued for 4 hours—it will finish the job
+              in 20 seconds and turn off quietly.”
+            </blockquote>
+            <div class="margin-popover" id="margin-healthy-friction"></div>
+          </div>
+
+          <div class="widget-shell">
+            <div class="widget-head">
+              <span class="widget-label">SPECULATION DIAL: 2026 ↔ 2034</span>
+              <span id="calmYearReadout" style="font-family:var(--font-mono); font-size:0.76rem; font-weight:700;">
+                2026 (Hyper-Alert)
+              </span>
+            </div>
+
+            <div class="desk-sim" id="deskSimCard">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong id="deskSimTitle" style="font-size:0.95rem;">Desk Status: Noisy Lock Screen</strong>
+                <span id="deskSimScore" style="font-family:var(--font-mono); font-size:0.73rem; color:var(--c-coral);">
+                  STRESS: HIGH
+                </span>
+              </div>
+              <div class="badge-storm" id="badgeStorm"></div>
+              <p id="deskSimNote" style="margin:0; font-size:0.83rem; color:var(--ink-secondary);">
+                Every app competes equally—your brain cannot tell a friend’s message from an ad promo.
+              </p>
+            </div>
+
+            <label for="calmYearSlider" style="display:block; font-family:var(--font-mono); font-size:0.73rem; color:var(--ink-muted); margin-bottom:6px;">
+              Slide forward in time to calm the interface →
+            </label>
+            <input type="range" id="calmYearSlider" class="zine-range" min="2026" max="2034" value="2026" data-hover />
+          </div>
+        </div>
+      </article>
+
+      <!-- DISPATCH 02: THE TACTILE REVIVAL -->
+      <article class="dispatch-card tilt-card" id="dispatch-2" data-section="dispatch-2">
+        <div class="card-glare"></div>
+        <div class="dispatch-meta">
+          <div class="dispatch-badges">
+            <span class="num-pill">DISPATCH 02</span>
+            <span class="cat-pill">PHYSICAL + DIGITAL</span>
+          </div>
+          <button type="button" class="clip-mini-btn" data-clip-id="d2" data-clip-text="Tactile Revival: After a decade of flat glass, Gen Z misses weight, click, and texture." data-hover>
+            + Clip Quote
+          </button>
+        </div>
+
+        <div class="dispatch-grid">
+          <div>
+            <h2 class="dispatch-title">Why We Miss Clicking Real Knobs</h2>
+            <p class="editorial-copy drop-cap">
+              Spend ten hours sliding fingers across frictionless glass and everything starts feeling
+              strangely weightless. That is why vintage digicams, mechanical keyboards, vinyl records,
+              and physical zines are booming right now—because
+              <button type="button" class="inline-bubble" data-margin="hardware-soul" data-hover>
+                ● Objects With Memory
+              </button>
+              give our senses something real to hold onto.
+            </p>
+            <blockquote class="pull-quote">
+              “Future UI won’t just look futuristic—it will borrow the satisfying snap of analog dials
+              and textured ink.”
+            </blockquote>
+            <div class="margin-popover" id="margin-hardware-soul"></div>
+          </div>
+
+          <div class="widget-shell">
+            <div class="widget-head">
+              <span class="widget-label">TACTILE MATERIAL PLAYGROUND</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">Click &amp; hover tiles</span>
+            </div>
+
+            <div class="tactile-grid">
+              <div class="material-tile" data-hover>
+                <small style="font-family:var(--font-mono); color:var(--c-cyan);">01 ROTARY DIAL</small>
+                <button type="button" class="rotary-dial" id="rotaryDialBtn" aria-label="Spin tactile rotary dial" data-hover>
+                  <span class="dial-notch"></span>
+                </button>
+                <span id="dialAngleLabel" style="font-family:var(--font-mono); font-size:0.74rem; text-align:center;">
+                  0° — Click to step dial
+                </span>
+              </div>
+
+              <div class="material-tile" id="einkTile" data-hover>
+                <small style="font-family:var(--font-mono); color:var(--c-violet);">02 E-INK CARD</small>
+                <strong id="einkCardText" style="font-size:0.92rem; line-height:1.35;">
+                  Zero-glare paper calm. Tap to invert ink.
+                </strong>
+                <button type="button" class="clip-mini-btn" id="flipEinkBtn" data-hover>Flip Ink ↻</button>
+              </div>
+
+              <div class="material-tile" id="springBtnTile" data-hover>
+                <small style="font-family:var(--font-mono); color:var(--c-coral);">03 MECH SWITCH</small>
+                <strong id="switchCountLabel" style="font-size:1.35rem; font-family:var(--font-display);">
+                  0 clicks
+                </strong>
+                <button type="button" class="btn-primary" id="mechKeyBtn" style="padding:8px 12px; font-size:0.82rem;" data-hover>
+                  Press Switch
+                </button>
+              </div>
+
+              <div class="material-tile" data-hover>
+                <small style="font-family:var(--font-mono); color:var(--c-lime);">04 GLASS PRISM</small>
+                <p style="margin:0; font-size:0.82rem; color:var(--ink-secondary);">
+                  Sweep your cursor across this spread to watch light bend across translucent layers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DISPATCH 03: COZY CORNERS -->
+      <article class="dispatch-card tilt-card" id="dispatch-3" data-section="dispatch-3">
+        <div class="card-glare"></div>
+        <div class="dispatch-meta">
+          <div class="dispatch-badges">
+            <span class="num-pill">DISPATCH 03</span>
+            <span class="cat-pill">SOCIAL EVOLUTION</span>
+          </div>
+          <button type="button" class="clip-mini-btn" data-clip-id="d3" data-clip-text="Cozy Corners: The next internet feels more like a Sunday living room than a stadium." data-hover>
+            + Clip Quote
+          </button>
+        </div>
+
+        <div class="dispatch-grid">
+          <div>
+            <h2 class="dispatch-title">Leaving the Stadium for Cozy Corners</h2>
+            <p class="editorial-copy drop-cap">
+              Performing every thought in front of millions of strangers exhausted an entire generation.
+              Quietly, people are retreating from giant algorithmic megaphones toward
+              <button type="button" class="inline-bubble" data-margin="twenty-person-net" data-hover>
+                ● The 20-Person Internet
+              </button>
+              —tiny group archives, shared playlists, and weird little websites built just for friends.
+            </p>
+            <blockquote class="pull-quote">
+              “Small rooms make people braver, funnier, and far kinder than infinite follower counts ever did.”
+            </blockquote>
+            <div class="margin-popover" id="margin-twenty-person-net"></div>
+          </div>
+
+          <div class="widget-shell">
+            <div class="widget-head">
+              <span class="widget-label">ROOM ATMOSPHERE SWITCH</span>
+              <div class="segmented-pill" role="group" aria-label="Social room atmosphere">
+                <button type="button" class="seg-btn is-active" data-room="viral" data-hover>2026 Viral Arena</button>
+                <button type="button" class="seg-btn" data-room="cozy" data-hover>2034 Cozy Circle</button>
+              </div>
+            </div>
+
+            <div class="social-room-card" id="socialRoomCard"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DISPATCH 04: HUMAN TASTE & CURSOR SIGNAL SCANNER -->
+      <article class="dispatch-card tilt-card" id="dispatch-4" data-section="dispatch-4">
+        <div class="card-glare"></div>
+        <div class="dispatch-meta">
+          <div class="dispatch-badges">
+            <span class="num-pill">DISPATCH 04</span>
+            <span class="cat-pill">CRAFT &amp; TASTE</span>
+          </div>
+          <button type="button" class="clip-mini-btn" data-clip-id="d4" data-clip-text="Human Taste: When output becomes cheap, intentional curation becomes priceless." data-hover>
+            + Clip Quote
+          </button>
+        </div>
+
+        <div class="dispatch-grid">
+          <div>
+            <h2 class="dispatch-title">Taste Is the Last Rare Skill</h2>
+            <p class="editorial-copy drop-cap">
+              When software can generate ten thousand generic layouts or blog posts in five seconds,
+              the bottleneck stops being production—it becomes
+              <button type="button" class="inline-bubble" data-margin="taste-curation" data-hover>
+                ● Curation Is Creation
+              </button>
+              Knowing what to leave out, how a color feels at midnight, and why a sentence lands is what
+              turns an ordinary project into something unforgettable.
+            </p>
+            <blockquote class="pull-quote">
+              “Anyone can flood the room with noise. Only taste knows how to leave space for curiosity.”
+            </blockquote>
+            <div class="margin-popover" id="margin-taste-curation"></div>
+          </div>
+
+          <div class="widget-shell">
+            <div class="widget-head">
+              <span class="widget-label">INTERACTIVE CURSOR SIGNAL LENS</span>
+              <span style="font-family:var(--font-mono); font-size:0.71rem; color:var(--c-cyan);">
+                Move mouse over card ⌖
+              </span>
+            </div>
+
+            <div class="lens-scanner" id="lensScanner" data-hover>
+              <div class="scanner-layer" id="scannerRaw"></div>
+              <div class="scanner-overlay" id="scannerClean"></div>
+            </div>
+            <p style="margin:10px 0 0; font-size:0.8rem; color:var(--ink-muted);">
+              Your mouse acts as a living filter—sweeping noisy 2026 alerts into calm human essence.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- DISPATCH 05 / FINALE: SPECULATIVE POLL + COLLECTOR CARD -->
+      <section class="dispatch-card tilt-card" id="spec-poll" data-section="spec-poll">
+        <div class="card-glare"></div>
+        <div class="dispatch-meta">
+          <div class="dispatch-badges">
+            <span class="num-pill">FINALE</span>
+            <span class="cat-pill">ISSUE 01 SPEC SHEET</span>
+          </div>
+          <span id="pollStatusTag" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--c-lime);">
+            0 / 4 Votes Cast
+          </span>
+        </div>
+
+        <h2 class="dispatch-title">Shape Your Version of 2035</h2>
+        <p class="editorial-copy">
+          Cast your votes across these four speculative crossroads (compared against simulated indie
+          reader averages), then download your personalized <strong>Driftline Issue 01 Collector Card</strong>.
+        </p>
+
+        <div class="poll-grid" id="pollGrid"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <button type="button" class="btn-primary magnetic-btn" id="downloadCollectorBtn" data-hover>
+              Download Collector PNG ↓
+            </button>
+            <button type="button" class="btn-secondary magnetic-btn" id="resetZineBtn" data-hover>
+              Reset Issue Votes ↻
+            </button>
+          </div>
+          <span id="alignmentSummary" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-muted);">
+            Vote on all 4 cards to unlock your Future Reader Alignment
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span><strong>Driftline — Issue 01</strong> • A speculative indie zine crafted for exploration &amp; motion.</span>
+      <span style="font-family:var(--font-mono); font-size:0.75rem;">
+        PHASE 1: PURE FRONTEND • READY FOR PHASE 2 API POLLS
+      </span>
+    </footer>
+  </main>
+
+  <!-- Floating Zine Clippings Button & Drawer -->
+  <button type="button" class="clips-fab" id="clipsFab" data-hover>
+    <span>✦ Clippings:</span>
+    <span id="clipsCount">0</span>
+  </button>
+
+  <aside class="clips-drawer" id="clipsDrawer" hidden aria-label="Saved zine clippings">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong style="font-family:var(--font-display);">Your Issue Clippings</strong>
+      <button type="button" class="clip-mini-btn" id="closeClipsBtn" data-hover>Close</button>
+    </div>
+    <div id="clipsList"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="kinetic.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
